@@ -1,10 +1,10 @@
 {
-  "ts": "2026-12-04T04:41:48Z",
-  "msk": "2026-12-04T07:41:48+03:00",
+  "ts": "2026-12-05T04:33:21Z",
+  "msk": "2026-12-05T07:33:21+03:00",
   "canary": "ok",
-  "wake_last": 1796219831.2588909,
+  "wake_last": 1796370908.173489,
   "wakes_total": null,
   "site_last_build": "2026-10-29",
-  "note": "daily check ok (tick 04.12 07:41 MSK)",
-  "prev_note": "daily check ok (tick 03.12 07:39 MSK)"
+  "note": "daily check ok (tick 05.12 07:30 MSK)",
+  "prev_note": "daily check ok (tick 04.12 07:41 MSK)"
 }
