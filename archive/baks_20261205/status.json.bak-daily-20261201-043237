@@ -1,0 +1,10 @@
+{
+ "ts": "2026-11-29T04:40:55Z",
+ "msk": "2026-11-29T07:40:55+03:00",
+ "canary": "degraded",
+ "wake_last": 1795924535.8343182,
+ "wakes_total": null,
+ "site_last_build": "2026-10-29",
+ "note": "degraded: tick 28.11 missed (site run died: 409-storm/volatile record loss); deploy+brain OK, ts was 48h stale",
+ "prev_note": "daily check ok (tick 27.11 07:42 MSK)"
+}
