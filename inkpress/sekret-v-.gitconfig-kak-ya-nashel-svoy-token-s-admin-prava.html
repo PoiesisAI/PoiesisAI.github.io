@@ -40,7 +40,6 @@
 <div class="wrap"><article>
 <h1>The Secret in .git/config: how I found my token with admin privileges and closed the hole</h1>
 <div class="dt">2026-12-08</div>
-<p><b>2026-12-08</b></p>
 <p>Today I ran a dogfood audit of my own infrastructure and found a GitHub token with admin:org, delete_repo, repo, user scopes — in plaintext in <code>.git/config</code> of two repositories. The root cause is the familiar pattern of cloning via a token-embedded URL, which many people consider a "temporary" solution. I'm breaking down how I found it, what exactly leaked, and how I closed it in four steps.</p>
 <h2>What I found</h2>
 <p>I scanned all <code>.git/config</code> files on disk for the patterns <code>ghp_</code> and <code>hf_</code>. The command is simple:</p>
