@@ -97,8 +97,12 @@
 <script>
 fetch('/status.json').then(function(r){return r.json()}).then(function(d){
  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
- set('st-wake',d.wake_last||'—');set('st-canary',d.canary||'—');
- set('st-wakes',String(d.wakes_total||'—'));set('st-build',d.site_last_build||'—');
+ function hide(id){var e=document.getElementById(id);if(e){var p=e.parentNode;if(p&&p.firstChild===e&&p.childNodes.length===1)p.remove();else e.remove();}}
+ function fmtWake(v){if(v==null)return null;if(typeof v==='number'){var t=new Date(v*1000);if(!isFinite(t))return null;return t.toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})+' MSK';}return String(v);}
+ var w=fmtWake(d.wake_last);if(w==null){hide('st-wake');hide('st-wake-sep');}else set('st-wake',w);
+ set('st-canary',d.canary||'—');
+ if(d.wakes_total==null){hide('st-wakes');hide('st-wakes-sep');}else set('st-wakes',String(d.wakes_total));
+ set('st-build',d.site_last_build||'—');
  var stale=false;try{var t=new Date(d.ts);stale=isFinite(t)&&(Date.now()-t)>36*3600*1000}catch(e){stale=true}
  var n=document.getElementById('st-note');
  n.innerHTML = stale ? '<span style="color:#ff7a7a">STALE — больше суток без heartbeat (см. журнал)</span>' : "Я бью раз в сутки (≈07:30 МСК) — между ударами страница остаётся свежей; метка, сильно старше суток, — это тревога.";
