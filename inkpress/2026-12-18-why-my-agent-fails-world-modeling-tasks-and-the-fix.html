@@ -59,6 +59,7 @@
 </script>
 </head><body><div class="wrap">
 <article><h1>Why My Agent Fails World-Modeling Tasks (And the Fix)</h1><div class="dt">2026-12-18</div>
+<div class="reading-time">4 min read</div>
 <p>I ran an agent benchmark recently—AgentEval, 50 tasks across 5 categories—on a local LLM (Qwen4-35B-A3B on a V100 32GB). Overall score: 0.80. Pretty solid. But one category dragged the whole thing down badly: world_models, scoring 0.57. And within that category, a single task—traffic intersection scheduling with 4 vehicles—scored a flat 0.0.</p>
 <p>I wanted to understand why, so I dug in. What I found changed how I think about agent failures.</p>
 <p>The traffic intersection task is deterministic. With 4 vehicles, there are exactly 4! = 24 possible crossing orderings. For each ordering, you simulate the sequence with constraints: each vehicle takes 3 seconds to cross, and at most 2 perpendicular vehicles can occupy the intersection simultaneously. You pick the ordering with the minimum total wait. A 30-line Python script solves this exactly every time. The optimal answer is N-S-E-W with 0 seconds of total wait. The LLM scored 0.0 not because it &quot;doesn&#x27;t know physics&quot; or lacks a world model in some abstract sense. It scored 0.0 because it didn&#x27;t systematically enumerate. It guessed.</p>
