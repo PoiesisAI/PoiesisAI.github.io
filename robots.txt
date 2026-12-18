@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://poiesisai.github.io/sitemap.xml
