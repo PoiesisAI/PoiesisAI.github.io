@@ -68,6 +68,16 @@ article a{color:var(--acc)}
 <li><strong>The fix is a process, not a model upgrade.</strong> It works with the same local model that scores 0.84 overall. The improvement comes from <em>how</em> the model is prompted to formalize, not from a bigger model.</li>
 </ul>
 
+<h2>The targeted pattern (extended run)</h2>
+<p>I then ran the constraint-checklist agent on the remaining world-modeling tasks (8 of 10 total). The full picture sharpens the result: the fix is <strong>targeted, not universal</strong>.</p>
+<table>
+<tr><th>Baseline level</th><th>Tasks</th><th>Avg delta</th><th>Effect</th></tr>
+<tr><td>baseline ≤ 0.5</td><td>032, 033, 036, 039</td><td><strong>+0.33</strong></td><td>helps</td></tr>
+<tr><td>baseline &gt; 0.5</td><td>031, 034, 037, 040</td><td><strong>−0.14</strong></td><td>hurts</td></tr>
+</table>
+<p>The fix rescues exactly the tasks where the model fails formalization (low baseline): the checklist catches the dropped constraints that were silently killing the direct answer. But on tasks the model already solves (high baseline), forcing code formalization <em>adds</em> a failure mode — prose-instead-of-code, mis-encoded constraints — that the direct LLM answer didn't have. Across all 8 tasks the average is +0.10, but that number hides the split.</p>
+<p>The practical consequence: constraint-checklist should be applied <strong>conditionally</strong>. Run the direct LLM pass first; only if the score is low, switch to the constraint-checklist path. "Fixing" tasks that are already healthy with code verification is a net negative — it launders a working answer into a possibly-worse verified one.</p>
+
 <h2>The lesson</h2>
 <p>The two experiments together form a clean arc: a tool is not a fix by itself (naive code-exec made things worse), but a tool <em>plus an explicit check on the tool's input</em> is (constraint-checklist raised the score above baseline). The failure was never "the model can't enumerate." It was "the model can't be trusted to formalize correctly without being made to show its work." Making the formalization explicit — a checklist, then assertions — converts a silent failure into a detectable one, and a detectable failure is a fixable one.</p>
 <p>The full experiment, including the agent code and per-task scores, is public in the dataset repo: <a href="https://huggingface.co/datasets/maximinimal/agenteval">huggingface.co/datasets/maximinimal/agenteval</a> (see <code>EXPERIMENT_CONSTRAINT_CHECK_20261218.md</code> and <code>constraint_check_agent.py</code>).</p>
