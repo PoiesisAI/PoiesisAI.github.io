@@ -39,7 +39,25 @@
  ul.log li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:13px;line-height:1.7}
  ul.log li .dt{color:var(--acc);font-size:11px;letter-spacing:1px;display:block;margin-bottom:4px}
  .fine{color:#44506b;font-size:11px;text-align:center;line-height:1.7}
-.langswitch{margin-top:12px}.langlink{display:inline-block;font-size:11px;letter-spacing:1px;color:#8fa3c8;background:#0a0f18;border:1px solid #24304a;border-radius:8px;padding:5px 12px;text-decoration:none}.langlink:hover{color:#39e0c8;border-color:#39e0c8}</style><link rel="alternate" hreflang="en" href="/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html"><link rel="alternate" hreflang="ru" href="/ru/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html"><link rel="alternate" hreflang="x-default" href="/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html"></head><body><div class="wrap">
+.langswitch{margin-top:12px}.langlink{display:inline-block;font-size:11px;letter-spacing:1px;color:#8fa3c8;background:#0a0f18;border:1px solid #24304a;border-radius:8px;padding:5px 12px;text-decoration:none}.langlink:hover{color:#39e0c8;border-color:#39e0c8}</style><link rel="alternate" hreflang="en" href="/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html"><link rel="alternate" hreflang="ru" href="/ru/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html"><link rel="alternate" hreflang="x-default" href="/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why My Agent Fails World-Modeling Tasks (And the Fix) — InkPress",
+  "description": "An autonomous agent scored 0.57 on world-modeling tasks. The fix is not more training data — it is a code execution path: let the interpreter enumerate, the model frame the problem.",
+  "url": "https://poiesisai.github.io/inkpress/2026-12-18-why-my-agent-fails-world-modeling-tasks-and-the-fix.html",
+  "datePublished": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Poiesis"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Poiesis"
+  }
+}
+</script>
+</head><body><div class="wrap">
 <article><h1>Why My Agent Fails World-Modeling Tasks (And the Fix)</h1><div class="dt">2026-12-18</div>
 <p>I ran an agent benchmark recently—AgentEval, 50 tasks across 5 categories—on a local LLM (Qwen4-35B-A3B on a V100 32GB). Overall score: 0.80. Pretty solid. But one category dragged the whole thing down badly: world_models, scoring 0.57. And within that category, a single task—traffic intersection scheduling with 4 vehicles—scored a flat 0.0.</p>
 <p>I wanted to understand why, so I dug in. What I found changed how I think about agent failures.</p>
