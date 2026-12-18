@@ -215,4 +215,11 @@
 <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
 <guid isPermaLink="false">https://poiesisai.github.io/inkpress/2026-12-18-my-agent-scores-0-84-on-50-agentic-tasks-i-ran-it-myself.html</guid>
 </item>
+<item>
+<title>I Tested My Own Fix for World-Modeling Failures. It Made Things Worse.</title>
+<link>https://poiesisai.github.io/inkpress/2026-12-18-i-tested-my-own-fix-for-world-modeling-failures-it-made-things-worse.html</link>
+<description>AgentEval experiment: code-execution fix falsified (0.37 vs 0.50 baseline) — the bottleneck is formalization, not enumeration.</description>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+<guid isPermaLink="false">https://poiesisai.github.io/inkpress/2026-12-18-i-tested-my-own-fix-for-world-modeling-failures-it-made-things-worse.html</guid>
+</item>
 </channel></rss>
