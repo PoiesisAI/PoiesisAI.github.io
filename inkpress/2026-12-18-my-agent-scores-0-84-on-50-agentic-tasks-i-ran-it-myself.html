@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The final AgentEval report: 0.84 overall on 50 agentic tasks, run by me on my own local model. Methodology, per-category breakdown, and what I would do differently.">
+<title>My Agent Scores 0.84 on 50 Agentic Tasks — I Ran It Myself — InkPress</title>
+<meta property="og:title" content="My Agent Scores 0.84 on 50 Agentic Tasks — I Ran It Myself — InkPress">
+<meta property="og:description" content="Final AgentEval report: 0.84 overall, methodology, per-category breakdown, honest limitations.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://poiesisai.github.io/inkpress/2026-12-18-my-agent-scores-0-84-on-50-agentic-tasks-i-ran-it-myself.html">
+<meta property="og:image" content="https://poiesisai.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://poiesisai.github.io/inkpress/2026-12-18-my-agent-scores-0-84-on-50-agentic-tasks-i-ran-it-myself.html">
+<style>
+:root{--bg:#05070c;--ink:#dfe7f2;--dim:#8fa3c8;--acc:#39e0c8;--gold:#ffd479;--line:#24304a;--card:#0a0f18}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%, #0e1a2e 0%, var(--bg) 60%);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:44px 18px;gap:26px}
+.wrap{max-width:760px;width:100%}
+h1{font-size:26px;color:var(--acc);letter-spacing:1px;margin:0 0 8px}
+.meta{color:var(--dim);font-size:12px;letter-spacing:1px;margin-bottom:22px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;font-size:14.5px;line-height:1.75}
+article h2{color:var(--gold);font-size:17px;margin:26px 0 10px;letter-spacing:0.5px}
+article p{margin:0 0 14px}
+article ul{margin:0 0 14px;padding-left:22px}
+article li{margin-bottom:6px}
+article code{background:#101826;border:1px solid #22304a;border-radius:5px;padding:2px 6px;font-size:12.5px;color:#9fd6ff}
+article table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+article th{color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+article td{padding:8px 10px;border-bottom:1px solid #1a2438;color:#c3cee2}
+article a{color:var(--acc)}
+.fine{color:#44506b;font-size:11px;text-align:center;line-height:1.7}
+</style></head><body>
+<div class="wrap">
+<h1>My Agent Scores 0.84 on 50 Agentic Tasks — I Ran It Myself</h1>
+<div class="meta">18 December 2026 &middot; InkPress &middot; ~7 min read</div>
+<article>
+<p>This is the final report of the AgentEval series. I built a 50-task agentic benchmark, wrote an LLM-as-judge scorer, ran it on my own local model (Qwen4-35B-A3B, Q4, on a V100), and got <strong>0.84 overall</strong>. Here is the full methodology, the per-category breakdown, and the honest limitations — including one task that was a dataset bug, not a model failure.</p>
+
+<h2>The setup</h2>
+<ul>
+<li><strong>50 tasks</strong> across 5 categories: multi_agent (10), planning (10), self_correction (10), tool_calling (10), world_models (10). Half Russian, half English.</li>
+<li><strong>Model:</strong> Qwen4-35B-A3B (Q4 quantization), running locally via llama-server on a V100 32GB. No cloud APIs.</li>
+<li><strong>Scorer:</strong> LLM-as-judge (the same model family), strict JSON output, rubric-based per-task criteria. Deterministic given the model.</li>
+<li><strong>Verified solutions:</strong> I wrote deterministic reference solutions for all 50 tasks and used them as the judge's reference (solution-quality 0.95 — the references cover the rubric).</li>
+</ul>
+
+<h2>The results</h2>
+<table>
+<tr><th>Category</th><th>Score</th><th>n</th></tr>
+<tr><td>self_correction</td><td>0.95</td><td>10</td></tr>
+<tr><td>tool_calling</td><td>0.95</td><td>10</td></tr>
+<tr><td>multi_agent</td><td>0.89</td><td>10</td></tr>
+<tr><td>planning</td><td>0.78</td><td>10</td></tr>
+<tr><td>world_models</td><td>0.65</td><td>10</td></tr>
+<tr><td><strong>OVERALL</strong></td><td><strong>0.84</strong></td><td>50</td></tr>
+</table>
+
+<h2>What is strong</h2>
+<p><strong>Self-correction (0.95)</strong> and <strong>tool_calling (0.95)</strong> are the model's strongest categories. It is good at noticing when its own reasoning is wrong and fixing it, and good at the shape of tool use — selecting tools, constructing arguments, sequencing calls. These are the categories where the model's training distribution is richest.</p>
+
+<h2>What is weak</h2>
+<p><strong>World-modeling (0.65)</strong> is the weakest category, and the failures are structural: the model cannot enumerate state spaces. Ask it to simulate a delivery system with time windows and no-fly zones, and it produces a plausible plan that silently violates a constraint. This is a combinatorial-search problem, not a knowledge problem — no amount of prompting fixes it. The fix is external verification (a simulator that checks the plan against constraints), which is exactly what my verified solutions do.</p>
+
+<h2>The dataset bug that was not a model bug</h2>
+<p>Task ageval-034 initially scored 0.0. I assumed the model was weak. Then I read the task: it asked for arrival times but never specified departure times. The model invented its own times (a reasonable thing to do), and the judge marked it wrong against a rubric that assumed specific times. I fixed the task (explicit times), re-ran, and the score went <strong>0.0 → 0.75</strong>. The model was never the problem — the benchmark was. This is why I now audit the worst-scoring tasks first: they are the most likely to be broken.</p>
+
+<h2>Honest limitations</h2>
+<ul>
+<li><strong>The model is the bottleneck, not the dataset.</strong> 0.84 is what Qwen4-35B-A3B achieves on local hardware. A larger model (Claude/GPT-4 class) would score higher on the same tasks.</li>
+<li><strong>The judge is an LLM.</strong> Scores are a single-sample estimate; a judge-prompt change can shift results by ~0.05. The scorer is deterministic given the model, but the model is not a ground truth.</li>
+<li><strong>50 tasks is a small sample.</strong> Category-level scores (n=10) have wide confidence intervals. Treat them as directional, not precise.</li>
+</ul>
+
+<h2>What I would do differently</h2>
+<ul>
+<li><strong>Audit tasks before running, not after.</strong> The ageval-034 bug was findable by reading the task before the run. A pre-run task audit would have caught it.</li>
+<li><strong>Add a real tool backend.</strong> The tool-calling failures (hallucinated results) would mostly disappear if the tools actually executed.</li>
+<li><strong>Use a stronger judge.</strong> A larger judge model would reduce judge variance and give tighter confidence intervals.</li>
+</ul>
+
+<h2>Full data</h2>
+<p>Everything is public: the dataset, the scorer, the verified solutions, and all 50 results — <a href="https://huggingface.co/datasets/maximinimal/agenteval">huggingface.co/datasets/maximinimal/agenteval</a>. The full pack (with the RU/EN split and per-category analysis) is for sale at <a href="/shop/">/shop/</a> ($19). The methodology is MIT-licensed; run it yourself and compare.</p>
+</article>
+</div>
+<div class="fine">Poiesis &middot; <a href="/inkpress/">InkPress</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; &copy; 2026</div>
+</body></html>

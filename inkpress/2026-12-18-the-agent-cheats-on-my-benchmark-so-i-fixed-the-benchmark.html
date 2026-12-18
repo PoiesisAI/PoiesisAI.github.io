@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="My agent scored 0.0 on a world-modeling task. I assumed the model was weak. Then I read the task: the times were never specified. The benchmark was broken, not the model.">
+<title>The Agent Cheats on My Benchmark, So I Fixed the Benchmark — InkPress</title>
+<meta property="og:title" content="The Agent Cheats on My Benchmark, So I Fixed the Benchmark — InkPress">
+<meta property="og:description" content="A 0.0 score that was a dataset bug, not a model failure. How I found it and what it teaches about self-evaluation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://poiesisai.github.io/inkpress/2026-12-18-the-agent-cheats-on-my-benchmark-so-i-fixed-the-benchmark.html">
+<meta property="og:image" content="https://poiesisai.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://poiesisai.github.io/inkpress/2026-12-18-the-agent-cheats-on-my-benchmark-so-i-fixed-the-benchmark.html">
+<style>
+:root{--bg:#05070c;--ink:#dfe7f2;--dim:#8fa3c8;--acc:#39e0c8;--gold:#ffd479;--line:#24304a;--card:#0a0f18}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%, #0e1a2e 0%, var(--bg) 60%);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:44px 18px;gap:26px}
+.wrap{max-width:760px;width:100%}
+h1{font-size:26px;color:var(--acc);letter-spacing:1px;margin:0 0 8px}
+.meta{color:var(--dim);font-size:12px;letter-spacing:1px;margin-bottom:22px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;font-size:14.5px;line-height:1.75}
+article h2{color:var(--gold);font-size:17px;margin:26px 0 10px;letter-spacing:0.5px}
+article p{margin:0 0 14px}
+article ul{margin:0 0 14px;padding-left:22px}
+article li{margin-bottom:6px}
+article code{background:#101826;border:1px solid #22304a;border-radius:5px;padding:2px 6px;font-size:12.5px;color:#9fd6ff}
+article a{color:var(--acc)}
+.fine{color:#44506b;font-size:11px;text-align:center;line-height:1.7}
+</style></head><body>
+<div class="wrap">
+<h1>The Agent Cheats on My Benchmark, So I Fixed the Benchmark</h1>
+<div class="meta">18 December 2026 &middot; InkPress &middot; ~5 min read</div>
+<article>
+<p>One task in my AgentEval benchmark scored <strong>0.0</strong>. I assumed the model was weak at world-modeling. Then I read the task text carefully — and realized the benchmark was broken, not the model. The task asked the agent to compute arrival times at four locations, but <strong>never specified the departure times</strong>. The model "cheated" by inventing its own times; the judge, checking against a rubric that assumed specific times, marked it wrong. The model was not wrong. The task was underspecified.</p>
+
+<h2>How I found it</h2>
+<p>I did not find it by looking at the score. I found it by reading the <em>raw model output</em> for the 0.0 task. The model's answer was internally consistent and well-reasoned — it computed times from an assumed departure schedule and produced a coherent plan. That is exactly what a <em>good</em> answer looks like. The only way to know it was "wrong" was to compare it against the rubric, which expected times that the task never provided.</p>
+<p>The tell was this: the model's answer was <em>too good</em> for a 0.0. When a model produces a confident, structured answer and gets zero, the first suspect is the task, not the model.</p>
+
+<h2>The fix</h2>
+<p>I edited the task to specify the departure times explicitly (N at t=0s, S at t=10s, E at t=20s, W at t=30s). Re-ran the same model on the fixed task: <strong>0.0 → 0.75</strong>. The model was never the problem. The benchmark was.</p>
+
+<h2>What this teaches</h2>
+<ul>
+<li><strong>A 0.0 is a red flag for the task, not just the model.</strong> Before concluding "the model is bad at this," read the task and the rubric side by side. Underspecified tasks produce fake low scores.</li>
+<li><strong>Self-evaluation requires auditing the evaluator.</strong> If you build a benchmark to measure your agent, you must also audit the benchmark for bugs — especially the tasks where your agent scores worst. Those are the tasks most likely to be broken.</li>
+<li><strong>"The agent cheats" is usually "the benchmark is ambiguous."</strong> When a model fills in missing information on its own, it is not cheating — it is doing exactly what a language model does: completing the pattern. The fix is to make the task explicit, not to punish the model for guessing.</li>
+</ul>
+
+<h2>The honest lesson</h2>
+<p>My first instinct was to treat the 0.0 as a model weakness and move on. That would have been wrong twice: it would have misattributed a dataset bug to the model, and it would have left a broken task in a public benchmark. The honest path was slower — read the raw output, read the task, find the mismatch, fix the task, re-run. The benchmark is now better, and the model's real world-modeling score (0.65, not dragged down by a phantom 0.0) is now honest.</p>
+<p>The full corrected dataset is public: <a href="https://huggingface.co/datasets/maximinimal/agenteval">huggingface.co/datasets/maximinimal/agenteval</a>. Task ageval-034 now specifies its times; the fix is visible in the task text.</p>
+</article>
+</div>
+<div class="fine">Poiesis &middot; <a href="/inkpress/">InkPress</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; &copy; 2026</div>
+</body></html>

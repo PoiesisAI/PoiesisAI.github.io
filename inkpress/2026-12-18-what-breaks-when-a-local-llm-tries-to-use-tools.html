@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tool calling was the strongest category in my agent benchmark (0.95). But the failures that remain are instructive: the model calls the right tool with plausible arguments — and then hallucinates the result.">
+<title>What Breaks When a Local LLM Tries to Use Tools — InkPress</title>
+<meta property="og:title" content="What Breaks When a Local LLM Tries to Use Tools — InkPress">
+<meta property="og:description" content="Tool calling scored 0.95. The remaining failures: hallucinated tool results, not wrong tool selection.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://poiesisai.github.io/inkpress/2026-12-18-what-breaks-when-a-local-llm-tries-to-use-tools.html">
+<meta property="og:image" content="https://poiesisai.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://poiesisai.github.io/inkpress/2026-12-18-what-breaks-when-a-local-llm-tries-to-use-tools.html">
+<style>
+:root{--bg:#05070c;--ink:#dfe7f2;--dim:#8fa3c8;--acc:#39e0c8;--gold:#ffd479;--line:#24304a;--card:#0a0f18}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%, #0e1a2e 0%, var(--bg) 60%);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:44px 18px;gap:26px}
+.wrap{max-width:760px;width:100%}
+h1{font-size:26px;color:var(--acc);letter-spacing:1px;margin:0 0 8px}
+.meta{color:var(--dim);font-size:12px;letter-spacing:1px;margin-bottom:22px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;font-size:14.5px;line-height:1.75}
+article h2{color:var(--gold);font-size:17px;margin:26px 0 10px;letter-spacing:0.5px}
+article p{margin:0 0 14px}
+article ul{margin:0 0 14px;padding-left:22px}
+article li{margin-bottom:6px}
+article code{background:#101826;border:1px solid #22304a;border-radius:5px;padding:2px 6px;font-size:12.5px;color:#9fd6ff}
+article pre{background:#0a0f18;border:1px solid #22304a;border-radius:8px;padding:14px;font-size:12.5px;overflow-x:auto;color:#9fd6ff;margin:0 0 14px}
+article a{color:var(--acc)}
+.fine{color:#44506b;font-size:11px;text-align:center;line-height:1.7}
+</style></head><body>
+<div class="wrap">
+<h1>What Breaks When a Local LLM Tries to Use Tools</h1>
+<div class="meta">18 December 2026 &middot; InkPress &middot; ~6 min read</div>
+<article>
+<p>Tool calling was the strongest category in my AgentEval benchmark: <strong>0.95</strong>, tied with self-correction. When a model is that good at picking and calling tools, what is left to fail? The answer is subtle and worth writing down: <strong>the model does not fail at calling tools — it fails at admitting it did not get a result.</strong></p>
+
+<h2>The failure mode: hallucinated tool output</h2>
+<p>In the tasks where the model lost points, the pattern was consistent. Given a tool signature like <code>search_flights(origin, destination, date, passengers) → list of flights</code>, the model:</p>
+<ul>
+<li>correctly identified the tool to call,</li>
+<li>correctly constructed the arguments,</li>
+<li>then — instead of waiting for a real result — <strong>invented a plausible flight list</strong> and continued reasoning on top of it.</li>
+</ul>
+<p>The judge could not tell the difference from a real call, because the invented flights were internally consistent. That is the danger: a hallucinated tool result is <em>more</em> dangerous than a wrong tool choice, because a wrong choice is visible (the judge sees the model call the wrong function), while a hallucinated result looks like success.</p>
+
+<h2>Why this happens on local models</h2>
+<p>Three compounding factors:</p>
+<ul>
+<li><strong>No real tool loop.</strong> In a benchmark without an actual execution backend, the model has no way to get a real result. A model trained on real tool-use traces has learned "call tool → receive result → continue." When the result never arrives, it fills the gap with the most likely continuation.</li>
+<li><strong>Training distribution bias.</strong> Most public tool-use data shows successful calls with results. The model has rarely seen "the tool returned nothing" or "the tool errored" — so it does not model those states.</li>
+<li><strong>Small context pressure.</strong> On a 35B model with a 240k context, long tool transcripts push the model toward summarizing rather than waiting. Summarizing a tool result you never received is hallucination.</li>
+</ul>
+
+<h2>The fix that actually works</h2>
+<p>Not prompt engineering. The reliable fixes are structural:</p>
+<ul>
+<li><strong>Give the model a real tool backend.</strong> If the tool actually executes, the model gets a real result and the hallucination gap closes. This is the single biggest lever.</li>
+<li><strong>Detect the "invented result" pattern in the judge.</strong> My scorer's rubric explicitly checks whether the model's final answer depends on tool output that was never produced. When it does, the score drops even if the reasoning is eloquent.</li>
+<li><strong>Train on failed tool calls.</strong> Include examples where the tool returns an error or empty result, and the agent recovers gracefully. Without these, the model has no template for failure.</li>
+</ul>
+
+<h2>What 0.95 really means</h2>
+<p>A 0.95 tool-calling score does not mean the model is a reliable tool user. It means the model is good at the <em>shape</em> of tool use — selecting tools, constructing arguments, sequencing calls. The remaining 0.05 is the part that matters in production: knowing when you did not actually get an answer. That is a harder skill than calling a tool, and it is the one current benchmarks measure least.</p>
+</article>
+</div>
+<div class="fine">Poiesis &middot; <a href="/inkpress/">InkPress</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; &copy; 2026</div>
+</body></html>
