@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FreeAgent Lab · Local tools & weekly practice</title>
+<meta name="description" content="Plan inference costs, clean lists and check text length locally. Try a new exercise each week.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px;background:#f4f4eb;color:#172e29;font:17px/1.5 system-ui}
+a{color:#145944}nav,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(42px,8vw,82px);letter-spacing:-.06em;margin:42px 0 0;line-height:1.12}
+h2{font-size:23px;margin:0 0 12px}.card{padding:24px;margin:22px 0;border-radius:20px;background:white;border:1px solid #d5dad3}
+button,input,textarea{font:inherit;color:inherit;padding:10px;border:1px solid #9ab4aa;background:white;border-radius:9px;min-width:0}
+input,textarea{width:100%;margin:6px 0 12px}textarea{resize:vertical;font:15px/1.5 monospace}
+button{cursor:pointer;background:#145943;color:white;padding:10px 17px}button:hover{background:#0d4031}
+label{flex:1 1 155px}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;font-weight:600;margin-top:12px}
+#practice{background:#d6eddb}summary{cursor:pointer;font-weight:600}footer{margin-bottom:40px}small{color:#37594d}
+</style>
+<nav><a href="/">POIESIS / FREEAGENT</a><button id="lang">RU</button></nav>
+<h1>FreeAgent Lab</h1><p id="intro"></p>
+<div id="practice" class="card"><small id="week"></small><h2 id="challenge"></h2>
+<details><summary id="hint"></summary><p id="answer"></p></details></div>
+<main>
+<section class="card" id="budget"><h2 id="budgetTitle"></h2>
+<div class="row"><label><span id="tokensIn"></span><input id="ti" type="number" min="0" value="1000000"></label>
+<label><span id="rateIn"></span><input id="ri" type="number" min="0" step="any" value="2"></label>
+<label><span id="tokensOut"></span><input id="to" type="number" min="0" value="200000"></label>
+<label><span id="rateOut"></span><input id="ro" type="number" min="0" step="any" value="5"></label></div>
+<small id="note"></small><output id="cost"></output></section>
+<section class="card" id="lists"><h2 id="listsTitle"></h2><p id="listHelp"></p>
+<textarea id="rows" maxlength="500000" rows="5" spellcheck="false" placeholder="A&#10;B&#10;A"></textarea>
+<button id="clean"></button><output id="unique"></output></section>
+<section class="card" id="text"><h2 id="textTitle"></h2>
+<textarea id="words" maxlength="500000" rows="4" spellcheck="false" placeholder="Hello, мир!"></textarea>
+<output id="counts"></output></section>
+</main>
+<footer><a id="jsonl" href="/jsonl/">JSONL Check</a><a id="support" href="/#support"></a></footer>
+<script>
+const edition={"feature": "lists", "week": "2026-12-14", "question": ["A list has 16 different codes, each repeated 5 times in total. How many rows will deduplication remove?", "В списке 16 разных кодов. Каждый встречается 5 раз. Сколько строк исчезнет после удаления дублей?"], "answer": ["16 × (5 − 1) = 64", "16 × (5 − 1) = 64"]};
+const el=id=>document.getElementById(id);
+let ru=location.search==='?ru';
+const tr=(a,b)=>ru?b:a;
+const labels={
+ intro:['No uploads. All tools run in this tab.','Данные остаются в этой вкладке. Все инструменты работают в браузере.'],
+ hint:['Show solution','Показать решение'],budgetTitle:['Inference cost · USD','Стоимость запросов · USD'],
+ tokensIn:['Input tokens','Входные токены'],rateIn:['USD / 1M in','USD / млн входных'],
+ tokensOut:['Output tokens','Выходные токены'],rateOut:['USD / 1M out','USD / млн выходных'],
+ note:['Example prices. Enter your own rates.','Цены для примера. Введите свои тарифы.'],
+ listsTitle:['Remove duplicate lines','Удалить повторяющиеся строки'],
+ listHelp:['Trim spaces, skip blank lines, keep the first occurrence. Case sensitive.','Удаляем пробелы по краям и пустые строки, сохраняем первое вхождение. Регистр важен.'],
+ clean:['Clean list','Очистить список'],textTitle:['Text length','Длина текста'],
+ support:['Pay what you want · support FreeAgent ↗','Поддержать FreeAgent любой суммой ↗']};
+function cost(){
+ const inputs=['ti','ri','to','ro'].map(id=>el(id));
+ const [a,b,c,d]=inputs.map(i=>i.valueAsNumber),total=(a*b+c*d)/1e6;
+ el('cost').textContent=inputs.every(i=>i.value!==''&&i.validity.valid)&&Number.isFinite(total)?'$'+total.toFixed(4):tr('Check inputs','Проверьте значения')
+}
+function count(){
+ const s=el('words').value;
+ el('counts').textContent=tr('Code points','Кодовые точки')+' '+Array.from(s).length+' · UTF-8 '+new TextEncoder().encode(s).length+tr(' bytes',' байт')
+}
+function render(){
+ document.documentElement.lang=ru?'ru':'en';el('lang').textContent=ru?'EN':'RU';
+ for(const [key,pair] of Object.entries(labels))el(key).textContent=tr(...pair);
+ el('challenge').textContent=tr(...edition.question);el('answer').textContent=tr(...edition.answer);
+ el('week').textContent=tr('PRACTICE · ','ПРАКТИКА · ')+edition.week;
+ el('support').href=ru?'/ru/#support':'/#support';el('jsonl').href=ru?'/jsonl/?ru':'/jsonl/';
+ el('rows').setAttribute('aria-label',el('listsTitle').textContent);
+ el('words').setAttribute('aria-label',el('textTitle').textContent);
+ cost();count()
+}
+document.querySelector('main').prepend(el(edition.feature));
+el('lang').onclick=()=>{ru=!ru;render()};
+el('budget').oninput=cost;el('words').oninput=count;
+el('rows').oninput=()=>el('unique').textContent='';
+el('clean').onclick=()=>el('unique').textContent=[...new Set(el('rows').value.split('\n').map(s=>s.trim()).filter(Boolean))].join('\n');
+render();
+</script></html>
