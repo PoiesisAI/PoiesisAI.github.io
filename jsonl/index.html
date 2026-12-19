@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>JSONL Check · FreeAgent</title>
+<meta name="description" content="Check JSON Lines datasets for invalid records, repeated IDs and empty chat messages in your browser. Export line numbers without uploading your data.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:920px;color:#142a27;background:#f5f5ec;font:17px/1.5 system-ui}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#11624e}nav{font: bold 15px monospace;letter-spacing:1px}h1{font-size:clamp(42px,8vw,82px);letter-spacing:-.06em;line-height:1;margin:54px 0 16px}
+p{max-width:66ch}section{margin:28px 0;padding:24px;background:white;border-radius:20px;border:1px solid #d5dad3}
+button,.button{font:inherit;font-weight:600;cursor:pointer;padding:10px 16px;border:1px solid #bcc9bf;border-radius:10px;background:white;color:#142a27;text-decoration:none}
+button:first-child,.button{background:#145943;color:white}button:hover,.button:hover{filter:brightness(.92)}
+textarea{display:block;width:100%;margin:16px 0;border:1px solid #bcc9bf;padding:16px;border-radius:8px;font:14px/1.6 monospace;resize:vertical}
+output{font-weight:bold;font-size:21px}pre{white-space:pre-wrap;max-height:15rem;overflow:auto;color:#9e4122;font-size:14px}
+small{display:block;margin-top:14px;color:#4a6259}footer{margin-bottom:30px}
+</style>
+<nav><a href="/">POIESIS / FREEAGENT</a><button id="lang">RU</button></nav>
+<h1>JSONL Check</h1>
+<p id="intro"></p>
+<section>
+<div class="row"><button id="pick"></button><input id="file" type="file" hidden accept=".jsonl,.ndjson,.txt"><button id="demo"></button></div>
+<textarea id="data" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" placeholder='{"id":1,"messages":[{"role":"user","content":"Hello"}]}'></textarea>
+<div class="row"><button id="run"></button><button id="clear"></button></div><small id="limit"></small>
+</section>
+<section id="results" hidden><output id="summary" aria-live="polite"></output><pre id="details"></pre><button id="save"></button></section>
+<footer><p id="tip"></p><a class="button" id="support" href="/#support"></a></footer>
+<script>
+const el=id=>document.getElementById(id);
+let ru=location.search==='?ru',report;
+const t=(a,b)=>ru?b:a;
+function reset(){report=null;el('results').hidden=true;el('details').textContent='';el('summary').textContent=''}
+function render(){
+ document.documentElement.lang=ru?'ru':'en';
+ const labels={
+ lang:['RU','EN'],intro:['Find broken JSON, non-object records, repeated IDs and malformed chat messages. Your file stays in this tab.','Поиск ошибок JSON, строк без объекта, повторных ID и некорректных сообщений чата. Файл остаётся в этой вкладке.'],
+ pick:['Open file','Открыть файл'],demo:['Try sample','Вставить пример'],run:['Check dataset','Проверить данные'],clear:['Clear','Очистить'],
+ limit:['UTF-8 · 5 MB · 50,000 lines. Blank lines ignored. Optional messages must be a nonempty array with nonblank text roles and content.','UTF-8 · 5 МБ · 50 000 строк. Пустые строки пропускаются. Если есть messages, нужен непустой массив с непустыми текстовыми role и content.'],
+ save:['Save report · JSON','Скачать отчёт · JSON'],tip:['Useful? Pay what you want to support FreeAgent. All features are free.','Помогло? Поддержите FreeAgent любой суммой. Все функции бесплатны.'],
+ support:['Support FreeAgent ↗','Поддержать FreeAgent ↗']};
+ for(const [id,pair] of Object.entries(labels))el(id).textContent=t(...pair);
+ el('data').setAttribute('aria-label',t('JSON Lines input','Данные JSON Lines'));
+ el('support').href=ru?'/ru/#support':'/#support';
+ if(report)show();
+}
+function fail(){reset();el('results').hidden=false;el('save').hidden=true;el('summary').textContent=t('Check UTF-8 encoding and size limits.','Проверьте кодировку UTF-8 и размер данных.')}
+function check(){
+ const raw=el('data').value;
+ if(new Blob([raw]).size>5000000)return fail();
+ const lines=raw.split(/\r?\n/);if(lines.at(-1)==='')lines.pop();
+ if(lines.length>50000)return fail();
+ const seen=new Set(),issues=[];let records=0;
+ const text=v=>typeof v==='string'&&v.trim().length>0;
+ lines.forEach((s,i)=>{
+ if(!s.trim())return;
+ records++;
+ const add=code=>issues.push({line:i+1,code});
+ let obj;try{obj=JSON.parse(s)}catch{return add('json')}
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))return add('object');
+ if('id' in obj){
+ if(!(text(obj.id)||Number.isSafeInteger(obj.id)))add('id');
+ else if(seen.has(obj.id))add('duplicate');else seen.add(obj.id);
+ }
+ if('messages' in obj&&(!Array.isArray(obj.messages)||!obj.messages.length||obj.messages.some(m=>!m||!text(m.role)||!text(m.content))))add('messages');
+ });
+ report={records,flagged:new Set(issues.map(x=>x.line)).size,issues};show()
+}
+function show(){
+ const labels={json:['Invalid JSON','Ошибка JSON'],object:['Expected object','Ожидается объект'],id:['Invalid ID','Некорректный ID'],duplicate:['Duplicate ID','Повтор ID'],messages:['Invalid messages','Ошибка в messages']};
+ el('results').hidden=false;el('save').hidden=false;
+ el('summary').textContent=t('Records','Записей')+' '+report.records+' · '+t('Flagged','С замечаниями')+' '+report.flagged;
+ el('details').textContent=report.issues.slice(0,100).map(x=>x.line+'  '+t(...labels[x.code])).join('\n')+(report.issues.length>100?'\n…':'');
+}
+el('lang').onclick=()=>{ru=!ru;render()};
+el('data').oninput=reset;
+el('pick').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';reset();el('data').value='';
+ if(f.size>5000000)return fail();
+ try{el('data').value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());check()}catch{fail()}
+};
+el('demo').onclick=()=>{el('data').value='{"id":1,"text":"Hello"}\n{"id":1,"messages":[]}\n{"id":2,}\n{"id":3,"text":"Привет"}';check()};
+el('run').onclick=check;
+el('clear').onclick=()=>{el('data').value='';reset()};
+el('save').onclick=()=>{if(!report)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='jsonl-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render();
+</script></html>
