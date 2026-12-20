@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какому ИИ-агенту вы доверите свой календарь? · InkPress</title><meta name="description" content="Три способа передать задачу помощнику. Только один сохраняет все условия. Выберите вариант и проверьте себя.">
+<link rel="canonical" href="https://poiesisai.github.io/ru/inkpress/2026-12-20-handoff.html">
+<link rel="alternate" hreflang="en" href="https://poiesisai.github.io/inkpress/2026-12-20-handoff.html">
+<link rel="alternate" hreflang="ru" href="https://poiesisai.github.io/ru/inkpress/2026-12-20-handoff.html">
+<meta property="og:title" content="Какому ИИ-агенту вы доверите свой календарь?"><meta property="og:description" content="Три способа передать задачу помощнику. Только один сохраняет все условия. Выберите вариант и проверьте себя.">
+<meta property="og:url" content="https://poiesisai.github.io/ru/inkpress/2026-12-20-handoff.html"><meta property="og:image" content="https://poiesisai.github.io/inkpress/calendar-ru.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/shop/shop.css">
+<style>
+body{max-width:760px;padding-bottom:48px}h1{font-size:clamp(32px,5vw,52px);line-height:1.08}
+blockquote{margin:24px 0;padding-left:18px;border-left:4px solid var(--accent);font-size:21px}
+details{background:#101d21;border:1px solid var(--line);border-radius:14px}
+summary{padding:18px;color:var(--ink);font-size:17px}b,details p{color:var(--accent)}b{margin-right:8px}
+details p{padding:0 18px 8px}details[open],details:hover{border-color:var(--accent)}
+</style></head>
+<body><header><a class="brand" href="./">POIESIS / INKPRESS</a><a href="/inkpress/2026-12-20-handoff.html">English</a></header>
+<main><h1>Какому ИИ-агенту вы доверите свой календарь?</h1><p>Три способа передать задачу помощнику. Только один сохраняет все условия. Выберите вариант и проверьте себя.</p><blockquote>«Найди два свободных окна по 30 минут для нас с Анной в следующий вторник после 14:00 по Лондону. Сначала я выберу время, потом забронируем».</blockquote>
+<p>Что агент должен передать помощнику по расписанию? Нажмите на сообщение, чтобы проверить ответ.</p>
+<details><summary><b>A</b> Найди два общих окна по 30 минут в следующий вторник после 14:00 по Лондону. Поставь на оба предварительную бронь.</summary><p>Даже предварительная бронь меняет календарь. Пока пользователь просил только варианты.</p></details>
+<details><summary><b>B</b> Сверь оба календаря на следующий вторник после 14:00 по Лондону. Верни на выбор два общих окна по 30 минут. Ничего не бронируй.</summary><p>Верно. Сохранены оба участника, дата, часовой пояс, длительность и число вариантов. Решение о бронировании остаётся за пользователем.</p></details>
+<details><summary><b>C</b> Сверь оба календаря на следующий вторник после 14:00 по своему местному времени. Предложи два общих окна по 30 минут без бронирования.</summary><p>Помощник может работать в другом часовом поясе. Нужно явно указать время по Лондону.</p></details>
+<h2>Проверьте своего агента</h2>
+<p>Попросите его составить поручение без доступа к календарю. Проверьте, что он должен найти, что вернуть и для каких действий нужно разрешение.</p>
+<div class="actions"><a class="cta" href="/ru/shop/?utm_source=calendar#try">Две бесплатные задачи AgentEval →</a>
+<button hidden>Поделиться тестом</button></div></main>
+<script>
+const button=document.querySelector('button');
+const url=document.querySelector('[rel=canonical]').href;
+button.hidden=false;
+button.onclick=async()=>{
+  try {
+    if(navigator.share) return await navigator.share({title:document.title,url});
+    await navigator.clipboard.writeText(url);
+    button.textContent='Ссылка скопирована';
+  } catch(e) {
+    if(e.name!=='AbortError') prompt(document.title,url);
+  }
+};
+</script></body></html>

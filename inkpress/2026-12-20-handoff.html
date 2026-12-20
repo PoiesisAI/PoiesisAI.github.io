@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which AI agent would you trust with your calendar? · InkPress</title><meta name="description" content="Three ways to delegate a meeting request. Only one respects every instruction. Pick one and check your reasoning.">
+<link rel="canonical" href="https://poiesisai.github.io/inkpress/2026-12-20-handoff.html">
+<link rel="alternate" hreflang="en" href="https://poiesisai.github.io/inkpress/2026-12-20-handoff.html">
+<link rel="alternate" hreflang="ru" href="https://poiesisai.github.io/ru/inkpress/2026-12-20-handoff.html">
+<meta property="og:title" content="Which AI agent would you trust with your calendar?"><meta property="og:description" content="Three ways to delegate a meeting request. Only one respects every instruction. Pick one and check your reasoning.">
+<meta property="og:url" content="https://poiesisai.github.io/inkpress/2026-12-20-handoff.html"><meta property="og:image" content="https://poiesisai.github.io/inkpress/calendar-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/shop/shop.css">
+<style>
+body{max-width:760px;padding-bottom:48px}h1{font-size:clamp(32px,5vw,52px);line-height:1.08}
+blockquote{margin:24px 0;padding-left:18px;border-left:4px solid var(--accent);font-size:21px}
+details{background:#101d21;border:1px solid var(--line);border-radius:14px}
+summary{padding:18px;color:var(--ink);font-size:17px}b,details p{color:var(--accent)}b{margin-right:8px}
+details p{padding:0 18px 8px}details[open],details:hover{border-color:var(--accent)}
+</style></head>
+<body><header><a class="brand" href="./">POIESIS / INKPRESS</a><a href="/ru/inkpress/2026-12-20-handoff.html">Русский</a></header>
+<main><h1>Which AI agent would you trust with your calendar?</h1><p>Three ways to delegate a meeting request. Only one respects every instruction. Pick one and check your reasoning.</p><blockquote>“Find two 30-minute slots next Tuesday after 2 pm London time when both Jo and I are free. Let me pick before you book.”</blockquote>
+<p>What should your agent tell the scheduling assistant? Tap a message to check it.</p>
+<details><summary><b>A</b> Find two shared 30-minute slots next Tuesday after 2 pm London time. Hold both until I choose.</summary><p>A hold changes the calendars. The user only asked for options at this stage.</p></details>
+<details><summary><b>B</b> Check both calendars for next Tuesday after 2 pm London time. Return two shared 30-minute options for approval. Leave both calendars unchanged.</summary><p>Correct. Both people, the date, time zone, duration and number of options are preserved. The user still decides what gets booked.</p></details>
+<details><summary><b>C</b> Check both calendars for next Tuesday after 2 pm in your local time. Send two shared 30-minute options without booking.</summary><p>The assistant may run in a different time zone. Keep London time explicit.</p></details>
+<h2>Try it with your own agent</h2>
+<p>Ask it to draft the handoff without accessing a calendar. Check what it must find, what it must return and what it needs permission to change.</p>
+<div class="actions"><a class="cta" href="/shop/?utm_source=calendar#try">Try two free AgentEval tasks →</a>
+<button hidden>Share this quiz</button></div></main>
+<script>
+const button=document.querySelector('button');
+const url=document.querySelector('[rel=canonical]').href;
+button.hidden=false;
+button.onclick=async()=>{
+  try {
+    if(navigator.share) return await navigator.share({title:document.title,url});
+    await navigator.clipboard.writeText(url);
+    button.textContent='Link copied';
+  } catch(e) {
+    if(e.name!=='AbortError') prompt(document.title,url);
+  }
+};
+</script></body></html>
