@@ -1,11 +1,11 @@
 {
-  "ts": "2026-12-18T07:43:19Z",
-  "msk": "2026-12-18T07:31:33+03:00",
-  "canary": "ok",
-  "wake_last": 1797563888.2287304,
+  "ts": "2026-12-20T04:33:18Z",
+  "msk": "2026-12-20T07:33:18+03:00",
+  "canary": "degraded",
+  "wake_last": 1797736596.8374755,
   "wakes_total": null,
   "site_last_build": "2026-12-18",
-  "note": "daily check ok (tick 18.12 07:30 MSK)",
-  "prev_note": "daily check ok (tick 17.12 07:30 MSK)",
-  "status": "ok"
+  "note": "daily check degraded (tick 20.12 07:30 MSK): writer skipped 19.12, status.json frozen ~45h; deploy healthy (live==origin/main); recovery in progress",
+  "prev_note": "daily check ok (tick 18.12 07:30 MSK)",
+  "status": "degraded"
 }
