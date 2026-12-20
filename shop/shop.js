@@ -35,7 +35,7 @@ for (const b of document.querySelectorAll('.copy')) {
   };
 }
 const source = new URLSearchParams(location.search).get('utm_source');
-if (['home','inkpress','digest','github','huggingface','telegram','lab','rss','social','calendar','journal'].includes(source)) {
+if (['home','inkpress','digest','github','huggingface','telegram','lab','rss','social','calendar','journal','telegraph','exuvia'].includes(source)) {
   for (const a of document.querySelectorAll('[data-sku]')) a.href += '%0A%0APoiesis%20%2F%20' + source;
   const a = document.querySelector('.lang');
   const campaign = new URLSearchParams(location.search).get('utm_campaign') === 'ai_for_everyone'
