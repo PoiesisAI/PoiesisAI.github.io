@@ -40,8 +40,14 @@ if (['home','inkpress','digest','github','huggingface','telegram','lab','rss','s
   const a = document.querySelector('.lang');
   const campaign = new URLSearchParams(location.search).get('utm_campaign') === 'ai_for_everyone'
     ? '&utm_campaign=ai_for_everyone' : '';
-  a.href += '?utm_source=' + source + campaign + location.hash;
+  a.href += '?utm_source=' + source + campaign;
 }
+
+function syncLanguageLink() {
+  document.querySelector('.lang').hash = location.hash;
+}
+syncLanguageLink();
+window.addEventListener('hashchange', syncLanguageLink);
 
 // Keep the original mailto links usable without JavaScript.
 const draft = document.createElement('dialog');
