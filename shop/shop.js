@@ -40,3 +40,62 @@ if (['home','inkpress','digest','github','huggingface','telegram','lab','rss','s
   const a = document.querySelector('.lang');
   a.href += '?utm_source=' + source + location.hash;
 }
+
+// Keep the original mailto links usable without JavaScript.
+const draft = document.createElement('dialog');
+draft.className = 'draft';
+draft.setAttribute('aria-labelledby', 'draft-title');
+draft.innerHTML = `
+  <form method="dialog"><button aria-label="${ru ? 'Закрыть' : 'Close'}">×</button></form>
+  <h2 id="draft-title"></h2>
+  <p>${ru ? 'Откройте черновик в почте или скопируйте данные. Отправьте письмо из своего почтового ящика.' : 'Open the draft in your email app or copy the details below. Send the message from your own inbox.'}</p>
+  <div class="actions">
+    <a target="_blank" rel="noopener noreferrer">Gmail ↗</a>
+    <a target="_blank" rel="noopener noreferrer">${ru ? 'Яндекс Почта' : 'Yandex Mail'} ↗</a>
+    <a>${ru ? 'Почтовое приложение' : 'Email app'} ↗</a>
+  </div>`;
+document.body.append(draft);
+const fields = (ru ? ['Кому', 'Тема', 'Текст письма'] : ['To', 'Subject', 'Message']).map((name, i) => {
+  const row = document.createElement('div');
+  row.innerHTML = `<label for="draft-${i}">${name}</label>
+    <button type="button" aria-live="polite"></button>
+    <textarea id="draft-${i}" readonly rows="${i === 2 ? 5 : 1}"></textarea>`;
+  draft.append(row);
+  const field = row.querySelector('textarea');
+  const button = row.querySelector('button');
+  const copy = ru ? 'Копировать' : 'Copy';
+  let timer;
+  button.textContent = copy;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      button.textContent = ru ? 'Скопировано' : 'Copied';
+    } catch {
+      field.focus();
+      field.select();
+      button.textContent = ru ? 'Выделено' : 'Selected';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { button.textContent = copy; }, 2000);
+  };
+  return field;
+});
+if (draft.showModal) for (const link of document.querySelectorAll('.purchase a[data-sku]')) {
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    const to = decodeURIComponent(url.pathname);
+    const subject = url.searchParams.get('subject');
+    const body = url.searchParams.get('body');
+    draft.querySelector('h2').textContent = link.closest('.card').querySelector('h2').textContent;
+    [fields[0].value, fields[1].value, fields[2].value] = [to, subject, body];
+    const [gmail, yandex, app] = draft.querySelectorAll('a');
+    gmail.href = 'https://mail.google.com/mail/?' + new URLSearchParams({view:'cm', fs:'1', to, su:subject, body});
+    yandex.href = 'https://mail.yandex.ru/compose?' + new URLSearchParams({to, subject, body});
+    app.href = link.href;
+    draft.showModal();
+    draft.scrollTop = 0;
+    event.preventDefault();
+  });
+}
