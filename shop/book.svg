@@ -3,11 +3,19 @@
 <g stroke="#122128" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M104 75Q170 52 240 84Q310 52 376 75V206Q305 185 240 215Q175 185 104 206Z" fill="#122128"/>
 <path d="M112 66Q178 46 240 77Q302 46 368 66V197Q302 177 240 207Q178 177 112 197Z" fill="#fffbed"/>
-<path d="M240 77V207M313 59V107L325 96 337 107V59Z" fill="#ff9877"/>
-<path d="M132 129q43 -9 86 6M262 135q43 -15 86 -6" fill="none"/>
-<path d="M132 146q43 -9 86 6M262 152q43 -15 86 -6" fill="none"/>
-<path d="M132 163q43 -9 86 6M262 169q43 -15 86 -6" fill="none"/>
-<path d="M146 109V82h18m-18 13h15m-15 14h18m11 0V82l18 27V82M258 115V88h10q17 0 8 13l-9 2 12 11M258 103h10m20 -18v18q0 15 15 4V82" fill="none"/>
+<path d="M240 77V207" fill="none"/>
+<path d="M317 59V104L330 93 343 104V60Z" fill="#ff9877"/>
+<g fill="none">
+<path d="M132 140q43 -9 86 6M262 146q43 -15 86 -6"/>
+<path d="M132 157q43 -9 86 6M262 163q43 -15 86 -6"/>
+<path d="M132 174q32 -7 61 0M262 180q29 -10 59 -9"/>
+<path d="M155 88l-14 13 14 13m41 -26 14 13 -14 13m-15 -32 -12 38" stroke-width="5"/>
+</g>
+<g transform="translate(282 100) rotate(-43)">
+<path d="M-30 0l17 -8h42q5 0 5 5v6q0 5 -5 5h-42Z" fill="#ffcf60"/>
+<path d="M-30 0l17 -8V8Z" fill="#fffbed"/>
+<path d="M20 -8h9q5 0 5 5v6q0 5 -5 5h-9Z" fill="#ff9877"/>
+</g>
 <g transform="translate(215 45)">
 <path d="M0 -17 Q2 -2 14 0 Q2 2 0 17 Q-2 2 -14 0 Q-2 -2 0 -17Z" fill="#fffbed"/>
 </g>
