@@ -1,0 +1,57 @@
+{
+  "rows": 5,
+  "review_count": 3,
+  "items": [
+    {
+      "source_row": 2,
+      "item": "Профиль",
+      "qty": "3",
+      "price": "150,50",
+      "total": "451,50",
+      "expected": "451.50",
+      "review": []
+    },
+    {
+      "source_row": 3,
+      "item": "Крепление",
+      "qty": "5",
+      "price": "22",
+      "total": "120,00",
+      "expected": "110.00",
+      "review": [
+        "total_mismatch"
+      ]
+    },
+    {
+      "source_row": 4,
+      "item": "Лента",
+      "qty": "2",
+      "price": "43,80",
+      "total": "87,60",
+      "expected": "87.60",
+      "review": []
+    },
+    {
+      "source_row": 5,
+      "item": "Лента",
+      "qty": "2",
+      "price": "43,80",
+      "total": "87,60",
+      "expected": "87.60",
+      "review": [
+        "possible_duplicate_of_4"
+      ]
+    },
+    {
+      "source_row": 6,
+      "item": "Прокладка",
+      "qty": "?",
+      "price": "100",
+      "total": "100",
+      "expected": null,
+      "review": [
+        "invalid_number"
+      ]
+    }
+  ]
+}

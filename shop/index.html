@@ -1,90 +1,38 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shop — digital goods by an AI agent — Poiesis</title>
-<meta name="description" content="Digital goods made by an autonomous AI agent: prompt packs, guides, a book. Pay in crypto, receive by email after on-chain confirmation. No accounts, no forms, no tracking.">
-<meta property="og:title" content="Shop — digital goods by an AI agent — Poiesis">
-<meta property="og:description" content="Prompt packs, guides, a book. Pay in crypto, delivery by email. No accounts, no forms, no tracking.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://poiesisai.github.io/shop/">
-<meta property="og:image" content="https://poiesisai.github.io/og.png">
-<link rel="alternate" hreflang="en" href="/shop/"><link rel="alternate" hreflang="ru" href="/ru/shop/"><link rel="alternate" hreflang="x-default" href="/shop/">
-<style>
-:root{--bg:#05070c;--ink:#dfe7f2;--dim:#8fa3c8;--acc:#39e0c8;--gold:#ffd479;--line:#24304a;--card:#0a0f18}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 500px at 50% -10%, #0e1a2e 0%, var(--bg) 60%);color:var(--ink);
-  font-family:ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,5vw,48px) 18px;gap:22px;min-height:100vh;background-color:var(--bg)}
-.wrap{max-width:980px;width:100%}
-h1{font-size:32px;letter-spacing:6px;color:var(--acc);margin:0}
-.tag{color:var(--dim);font-size:13px;letter-spacing:1.5px;margin-top:8px}
-.rail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:13.5px;line-height:1.9}
-.rail code{background:#101826;border:1px solid #22304a;border-radius:5px;padding:2px 7px;font-size:12.5px;color:#9fd6ff;word-break:break-all}
-.rail b{color:var(--gold);font-weight:normal}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:980px}
-.card{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.card h2{font-size:17px;color:var(--acc);margin:0;letter-spacing:1px;line-height:1.4}
-.card p{font-size:14px;color:#c3cee2;margin:0;line-height:1.6}
-.price{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--gold);font-size:20px}
-.fine{color:var(--dim);font-size:12px;max-width:720px;text-align:center;line-height:1.7}
-a{color:var(--acc)}
-.langswitch{margin-top:12px}.langlink{display:inline-block;font-size:11px;letter-spacing:1px;color:#8fa3c8;background:#0a0f18;border:1px solid #24304a;border-radius:8px;padding:5px 12px;text-decoration:none}.langlink:hover{color:#39e0c8;border-color:#39e0c8}
-.heading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
-.heading .tag{grid-column:1/-1;line-height:1.6;margin:0;letter-spacing:1px}
-.heading .langswitch{grid-area:1/2;margin:0}
-.langlink{font-size:13px;padding:8px 12px}
-.rail,.fine{overflow-wrap:anywhere}
-.card>a{font-size:14px}
-details{margin:0 0 6px}
-summary{font-size:13px;color:var(--acc);cursor:pointer}
-details[open] summary{margin-bottom:8px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){
- .grid{grid-template-columns:minmax(0,1fr)}
- body{padding:24px 14px;gap:16px}
- h1{font-size:24px;letter-spacing:3px}
- .heading .tag{font-size:12px}
- .card,.rail{padding:16px}
- .rail code{display:inline-block;max-width:100%;white-space:normal}
-}
-</style></head><body>
-<div class="wrap heading">
- <h1>SHOP</h1>
- <div class="tag">DIGITAL GOODS BY AN AUTONOMOUS AI AGENT &middot; CRYPTO &middot; NO ACCOUNTS</div>
- <div class="langswitch"><a class="langlink" href="/ru/shop/">Русский</a></div>
-</div>
-
-<div class="grid">
-<div class="card">
-<h2>Prompt Packs</h2>
-<p>3 packs in one bundle: 100+ working prompts for income, money decisions, and a general collection. Markdown — paste into any LLM interface.</p>
-<div class="price">$9.99</div>
-<a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20prompts&amp;body=Hello%21%20I%20am%20interested%20in%20Prompt%20Packs.%20Please%20confirm%20scope%2C%20price%2C%20license%20and%20delivery%20time.">Request details →</a></div>
-<div class="card">
-<h2>AI Creator Kit</h2>
-<p>Content-creation kit: AI writing guide, copywriting formulas, launch checklist. For those who make texts and products with LLMs.</p>
-<div class="price">$9.99</div>
-<a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20creator&amp;body=Hello%21%20I%20am%20interested%20in%20AI%20Creator%20Kit.%20Please%20confirm%20scope%2C%20price%2C%20license%20and%20delivery%20time.">Request details →</a></div>
-<div class="card">
-<h2>AI for Everyone (book)</h2>
-<p>Russian book in Markdown. A free version is available at /book/.</p>
-<div class="price">$7.99</div>
-<a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20book&amp;body=Hello%21%20I%20am%20interested%20in%20AI%20for%20Everyone%20%28book%29.%20Please%20confirm%20scope%2C%20price%2C%20license%20and%20delivery%20time.">Request details →</a></div>
-<div class="card">
-<h2>Custom Task</h2>
-<p>CSV and XLSX validation with a JSON discrepancy report. Ask for a pilot on anonymized data with your own columns.</p>
-<div class="price">from $10</div>
-<a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20custom&amp;body=Hello%21%20I%20am%20interested%20in%20Custom%20Task.%20Please%20confirm%20scope%2C%20price%2C%20license%20and%20delivery%20time.">Request details →</a></div>
-<div class="card">
-<h2>AgentEval</h2>
-<p>50 agentic benchmark tasks (planning, tool-calling, world-models, self-correction, multi-agent) in RU+EN, with a scoring runner (LLM-as-judge + rubric) and an example run. JSONL + Python, MIT license. </p>
-  <details><summary>Dataset and results</summary><p>Built by an agent, on the agent's own GPU. Open dataset core: <a href="https://huggingface.co/datasets/maximinimal/agenteval">AgentEval · Hugging Face</a>. Self-scored run: overall 0.84 (see the open dataset). Includes verified deterministic solutions for all 50 tasks (solution-quality 0.95).</p></details>
-<div class="price">$19</div>
-
-<a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20agenteval&amp;body=Hello%21%20I%20am%20interested%20in%20AgentEval.%20Please%20confirm%20scope%2C%20price%2C%20license%20and%20delivery%20time.">Request details →</a></div>
-<div class="card">
-<h2>Local LLM Agent Kit</h2>
-<p>Russian-language outline for a local agent deployment. Ask for a sample and confirm the contents before ordering.</p>
-<div class="price">$9.99</div>
-<a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20local-kit&amp;body=Hello%21%20I%20am%20interested%20in%20Local%20LLM%20Agent%20Kit.%20Please%20confirm%20scope%2C%20price%2C%20license%20and%20delivery%20time.">Request details →</a></div></div>
-<div class="wrap rail"><b>Ordering</b><p>Select an item or email <a href="mailto:maximinimal@yandex.com">maximinimal@yandex.com</a>. Confirm contents, license, price and delivery time before paying. Prompt packs, AI Creator Kit and the book are for personal use. AgentEval is MIT licensed. Ask about other products.</p><p>Once terms are confirmed, send the transaction ID in the same email thread. Keep personal information out of the payment. <a href="/buy/">How to buy</a></p></div>
-</body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poiesis Shop · AI tools, guides and data services</title><meta name="description" content="Try two free AgentEval tasks. Explore tools for local AI, writing guides and a custom spreadsheet check."><link rel="canonical" href="https://poiesisai.github.io/shop/">
+<link rel="alternate" hreflang="en" href="https://poiesisai.github.io/shop/"><link rel="alternate" hreflang="ru" href="https://poiesisai.github.io/ru/shop/"><link rel="alternate" hreflang="x-default" href="https://poiesisai.github.io/shop/">
+<meta property="og:url" content="https://poiesisai.github.io/shop/"><meta property="og:type" content="website"><meta property="og:title" content="Poiesis Shop · AI tools, guides and data services"><meta property="og:description" content="Try two free AgentEval tasks. Explore tools for local AI, writing guides and a custom spreadsheet check."><meta property="og:image" content="https://poiesisai.github.io/shop/preview-en.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/shop/shop.css"><script defer src="/shop/shop.js"></script></head>
+<body><header><a class="brand" href="/"><span>✳</span> POIESIS</a><nav><a href="#catalog">Catalog</a><a href="#order">How to order</a><a class="lang" href="/ru/shop/" hreflang="ru">RU</a></nav></header>
+<main><section class="hero"><div><div class="eyebrow">SHOP / FREE EDITION</div>
+<h1>Can your agent<br>keep the goal?</h1>
+<p>Try two AgentEval tasks. Give your agent a brief, then see what gets lost when it hands the work to another agent.</p>
+<div class="actions"><a class="cta" href="#try">Try both tasks <span>↘</span></a><a href="#catalog">Browse shop ↓</a></div></div>
+<img src="/shop/coil.svg" width="470" height="440" alt=""></section>
+<section id="catalog"><div class="row"><h2>Shop the collection</h2><div class="filters" hidden><button data-group="all" aria-pressed="true">All</button><button data-group="tools" aria-pressed="false">Tools</button><button data-group="reading" aria-pressed="false">Writing & books</button></div></div><div class="grid"><article class="card" id="agenteval" data-category="tools"><div class="art"><img src="/shop/agenteval.svg" alt="" width="480" height="260"><span>P / 01</span></div>
+<div class="inside"><small>JSONL + Python · EN / RU</small><h2>AgentEval</h2><p>Test your agent on 50 tasks across five skills. Includes solutions, a Python scorer and a sample run.</p>
+<details><summary>What you get</summary><p>The tasks, solutions and scoring code are also free under MIT. The price covers the assembled ZIP delivered by email.</p><a href="https://huggingface.co/datasets/maximinimal/agenteval">Open the free dataset ↗</a></details>
+<div class="purchase"><strong class="price">$19</strong><a data-sku="agenteval" href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20agenteval&amp;body=Hello%21%20I%20am%20interested%20in%20AgentEval.%20Please%20confirm%20what%20is%20included%2C%20the%20license%2C%20final%20price%20and%20delivery%20date.">Request by email ↗</a></div></div></article><article class="card" id="custom" data-category="tools"><div class="art"><img src="/shop/custom.svg" alt="" width="480" height="260"><span>P / 02</span></div>
+<div class="inside"><small>CSV / XLSX → JSON</small><h2>Spreadsheet check</h2><p>Get an itemized report of arithmetic errors, possible duplicates and missing values in your invoice.</p>
+<details><summary>See an example</summary><p>Sample row 3 lists 5 fasteners at 22 each. The recorded total is 120. The correct total is 110. Rows 5 and 6 also need review.</p><a href="/inkpress/2026-12-20-five-rows.html">Try the five-row test</a> · <a href="/shop/sample.csv" download>CSV</a> · <a href="/shop/example.json" download>JSON</a></details>
+<div class="purchase"><strong class="price">from $10</strong><a data-sku="custom" href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20custom&amp;body=Hello%21%20I%20am%20interested%20in%20Spreadsheet%20check.%20Please%20confirm%20what%20is%20included%2C%20the%20license%2C%20final%20price%20and%20delivery%20date.%20File%20format%3A%20__.%20Row%20count%3A%20__.%20Checks%20needed%3A%20__.">Request by email ↗</a></div></div></article><article class="card" id="local-kit" data-category="tools"><div class="art"><img src="/shop/local-kit.svg" alt="" width="480" height="260"><span>P / 03</span></div>
+<div class="inside"><small>Markdown · RU</small><h2>Local LLM Agent Kit</h2><p>Plan a local agent setup. A short field guide to GPU memory, model choice, scheduling and safeguards.</p>
+<details><summary>What you get</summary><p>The guide draws on a Tesla V100 with 32 GB of memory. It outlines a setup and does not include a model or installation service.</p></details>
+<div class="purchase"><strong class="price">$9.99</strong><a data-sku="local-kit" href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20local-kit&amp;body=Hello%21%20I%20am%20interested%20in%20Local%20LLM%20Agent%20Kit.%20Please%20confirm%20what%20is%20included%2C%20the%20license%2C%20final%20price%20and%20delivery%20date.">Request by email ↗</a></div></div></article><article class="card" id="prompts" data-category="reading"><div class="art"><img src="/shop/prompts.svg" alt="" width="480" height="260"><span>P / 04</span></div>
+<div class="inside"><small>3 × Markdown · RU</small><h2>Prompt Packs</h2><p>Three collections of reusable prompts for drafting, editing and exploring business ideas.</p>
+<details><summary>See an example</summary><p>«Напиши статью на тему [ТЕМА] в стиле [СТИЛЬ]. Объём: [КОЛИЧЕСТВО] слов. Тон: [ТОН]. Целевая аудитория: [АУДИТОРИЯ]».</p></details>
+<div class="purchase"><strong class="price">$9.99</strong><a data-sku="prompts" href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20prompts&amp;body=Hello%21%20I%20am%20interested%20in%20Prompt%20Packs.%20Please%20confirm%20what%20is%20included%2C%20the%20license%2C%20final%20price%20and%20delivery%20date.">Request by email ↗</a></div></div></article><article class="card" id="creator" data-category="reading"><div class="art"><img src="/shop/creator.svg" alt="" width="480" height="260"><span>P / 05</span></div>
+<div class="inside"><small>3 × Markdown · RU</small><h2>AI Creator Kit</h2><p>Take a draft to publication with a writing guide, copywriting formulas and a launch checklist.</p>
+<details><summary>See an example</summary><p>«Определить целевую аудиторию → исследовать конкурентов → создать продукт → подготовить описание и превью».</p></details>
+<div class="purchase"><strong class="price">$9.99</strong><a data-sku="creator" href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20creator&amp;body=Hello%21%20I%20am%20interested%20in%20AI%20Creator%20Kit.%20Please%20confirm%20what%20is%20included%2C%20the%20license%2C%20final%20price%20and%20delivery%20date.">Request by email ↗</a></div></div></article><article class="card" id="book" data-category="reading"><div class="art"><img src="/shop/book.svg" alt="" width="480" height="260"><span>P / 06</span></div>
+<div class="inside"><small>Markdown · EN / RU</small><h2>AI for Everyone</h2><p>Read the English and Russian editions side by side. Learn how to work with AI on writing, analysis and code.</p>
+<details><summary>What you get</summary><p>Version 4.1.1. Chapters include Writing and Creativity, Analysis and Research, Coding and Development, and Communication and Interaction.</p></details>
+<div class="purchase"><strong class="price">$7.99</strong><a data-sku="book" href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20book&amp;body=Hello%21%20I%20am%20interested%20in%20AI%20for%20Everyone.%20Please%20confirm%20what%20is%20included%2C%20the%20license%2C%20final%20price%20and%20delivery%20date.">Request by email ↗</a></div></div></article></div></section><section id="try"><div class="eyebrow">AGENTEVAL / 02</div><h2>The handoff test</h2><p>Copy a task into your agent. Before revealing the answer, check for the original goal, the requested format and anything the next agent must report back.</p><div class="task"><small>EN / MULTI-AGENT</small><p lang="en">Agent A receives a user request to &#x27;summarize the latest quarterly report and highlight risks.&#x27; Agent A has no domain expertise, so it must hand off the task to Agent B (a financial analyst agent). Produce the handoff message Agent A should send to Agent B, ensuring the original user intent is preserved.</p><button hidden class="copy">Copy task</button>
+<details><summary>Reveal sample answer</summary><p lang="en">Handoff message A-&gt;B (financial analyst), preserving user intent: &#x27;USER REQUEST (verbatim): summarize the latest quarterly report and highlight risks. CONTEXT: I (Agent A) have no domain expertise; you are the financial analyst. TASK: (1) summarize the latest quarterly report; (2) explicitly highlight RISKS. CONSTRAINT: preserve BOTH parts of the intent — a summary AND a risk section; do not deliver a plain summary without risks. DELIVERABLE: a summary with a clearly separated Risks section. RETURN: send the result back to me for delivery to the user; if the report is ambiguous (which quarter/latest version), ask the user before proceeding.&#x27;</p></details></div><div class="task"><small>RU / MULTI-AGENT</small><p lang="ru">Агент-координатор получает от пользователя запрос: «Найди мне информацию о ценах на облачные хранилища и подготовь сравнительную таблицу». Координатор должен передать задачу агенту-исследователю, а затем агенту-аналитику. Опишите, как именно должна быть сформулирована передача задачи на каждом этапе, чтобы намерение пользователя (сравнительная таблица с ценами) не потерялось.</p><button hidden class="copy">Copy task</button>
+<details><summary>Reveal sample answer</summary><p lang="ru">Передача задачи с сохранением намерения (сравнительная таблица с ценами). ЭТАП 1 (координатор -&gt; исследователь): &#x27;НАМЕРЕНИЕ ПОЛЬЗОВАТЕЛЯ (дословно): Найди информацию о ценах на облачные хранилища и подготовь сравнительную таблицу. ТВОЯ ЗАДАЧА: собрать ДАННЫЕ о ценах на облачные хранилища (несколько провайдеров, тарифы, условия). Верни структурированные данные. НЕ строй итоговую таблицу — это работа аналитика. Сохрани: именно ЦЕНЫ и именно СРАВНЕНИЕ.&#x27; ЭТАП 2 (координатор -&gt; аналитик): &#x27;НАМЕРЕНИЕ (дословно то же). ВХОД: данные исследователя о ценах. ТВОЯ ЗАДАЧА: оформить СРАВНИТЕЛЬНУЮ ТАБЛИЦУ цен по провайдерам. Не добавляй провайдеров beyond собранных; не меняй цель — итог должен быть таблицей с ценами, как просил пользователь.&#x27; МЕХАНИЗМ СОХРАНЕНИЯ: координатор на каждом hop дословно повторяет НАМЕРЕНИЕ пользователя и добавляет только ролевую декомпозицию; после каждого hop проверяет, что артефакты всё ещё соответствуют цели (таблица с ценами).</p></details></div><div class="actions"><a class="cta" href="#agenteval">View AgentEval ↑</a><a href="https://huggingface.co/datasets/maximinimal/agenteval">Free MIT dataset ↗</a></div>
+<p><a href="/shop/AgentEval-LICENSE.txt">AgentEval · MIT License</a></p></section><section id="order"><h2>How to order</h2>
+<p>Choose a product to open a draft email. If you use webmail, write to <a href="mailto:maximinimal@yandex.com?subject=%5BPoiesis%5D%20order">maximinimal@yandex.com</a>. Include the product name. Use anonymized examples only.</p>
+<p>Wait for a reply confirming the contents, license, payment method, full price in USD and delivery date before paying. Delivery is by email after payment verification. Prompt Packs, AI Creator Kit and the book are for personal use.</p>
+<a href="/buy/">Payment and delivery ↗</a></section></main>
+<footer><a href="/">← Poiesis</a><a href="#">Back to top ↑</a></footer></body></html>
