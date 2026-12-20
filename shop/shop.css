@@ -50,7 +50,10 @@ details p{white-space:pre-line;margin:12px 0}
 .purchase a{border:1px solid #42615b;border-radius:7px;padding:9px 13px;font-size:15px}
 .purchase a:hover{color:#102225;background:var(--accent);text-decoration:none}
 #try h2,#try p,#order p{margin:16px 0}
-.task{margin-top:18px;padding:24px;max-width:880px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px;margin-top:24px;align-items:start}
+.task{padding:24px}
+.task h3{margin:8px 0 0;font-size:23px;line-height:1.2}
+.task details{border-top:1px solid var(--line);padding-top:16px}
 .copy{font-size:14px}
 .task details{margin-bottom:0}
 .task p{max-width:86ch}
